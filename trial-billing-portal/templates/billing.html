@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trial Billing Portal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+  </head>
+  <body>
+    {% macro flag_status(flag) %}
+      <span class="flag-status flag-status--{{ flag.status }}">{{ flag.status | title }}</span>
+    {% endmacro %}
+
+    {% set connected = invoice.enabled is not none and export.enabled is not none %}
+    <main class="portal">
+      <header class="page-heading">
+        <div>
+          <h1>Trial Billing Portal</h1>
+          <p>Feature access for a synthetic trial profile</p>
+        </div>
+        <div class="connection{% if connected %} connection--ready{% endif %}" role="status">
+          <span class="connection-dot" aria-hidden="true"></span>
+          {{ 'Flagsmith lab connected' if connected else 'Lab evaluation incomplete' }}
+        </div>
+      </header>
+
+      <section class="profile" aria-labelledby="profile-title">
+        <div class="profile-detail">
+          <span class="region-mark" aria-hidden="true">{{ region }}</span>
+          <div>
+            <h2 id="profile-title">Trial profile</h2>
+            <code>trial-{{ region | lower }}</code>
+          </div>
+        </div>
+        <nav class="region-picker" aria-label="Trial region">
+          {% for code, name in regions.items() %}
+            <a href="{{ url_for('billing', region=code) }}" {% if code == region %}aria-current="true"{% endif %}>{{ name }}</a>
+          {% endfor %}
+        </nav>
+      </section>
+
+      <div class="views">
+        <section class="feature feature--invoice" aria-labelledby="invoice-title">
+          <header class="feature-heading">
+            <div>
+              <span class="environment">Staging</span>
+              <h2 id="invoice-title">Invoice preview</h2>
+            </div>
+            {{ flag_status(invoice) }}
+          </header>
+
+          {% if invoice.enabled %}
+            <div class="receipt">
+              <div class="receipt-top">
+                <div>
+                  <p>Sample invoice</p>
+                  <strong>{{ invoice_number }}</strong>
+                </div>
+                <strong class="amount">{{ invoice_total }}</strong>
+              </div>
+              <div class="receipt-line"><span>Billing workspace</span><span>{{ invoice_total }}</span></div>
+            </div>
+          {% else %}
+            <div class="receipt feature-empty">
+              <span class="file-mark" aria-hidden="true">INV</span>
+              <div>
+                <h3>{{ 'Preview unavailable' if invoice.enabled is none else 'Preview hidden' }}</h3>
+                <p>{{ invoice.detail or 'The staging invoice flag is off for this profile.' }}</p>
+              </div>
+            </div>
+          {% endif %}
+          <footer class="feature-footer"><span>Flagsmith flag</span><code>invoice_preview</code></footer>
+        </section>
+
+        <section class="feature feature--export" aria-labelledby="export-title">
+          <header class="feature-heading">
+            <div>
+              <span class="environment">Protected lab</span>
+              <h2 id="export-title">Bulk export</h2>
+            </div>
+            {{ flag_status(export) }}
+          </header>
+
+          <div class="export-sheet feature-empty">
+            <span class="file-mark" aria-hidden="true">CSV</span>
+            <div>
+              {% if export.enabled %}
+                <h3>Sample export ready</h3>
+                <a class="download" href="{{ url_for('bulk_export', region=region) }}">Download sample CSV</a>
+              {% else %}
+                <h3>{{ 'Export unavailable' if export.enabled is none else 'Export hidden' }}</h3>
+                <p>{{ export.detail or 'The protected export flag is off for this profile.' }}</p>
+              {% endif %}
+            </div>
+          </div>
+          <footer class="feature-footer"><span>Flagsmith flag</span><code>bulk_export_ui</code></footer>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

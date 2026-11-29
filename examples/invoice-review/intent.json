@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "project_id": 42,
+  "api_origin": "http://127.0.0.1:38080",
+  "environments": [
+    {
+      "id": 101,
+      "alias": "lab-staging"
+    },
+    {
+      "id": 102,
+      "alias": "lab-protected"
+    }
+  ],
+  "primary": {
+    "segment_id": 201,
+    "rule_file": "shared-rule.json"
+  },
+  "alternative": {
+    "segment_id": 202,
+    "rule_file": "invoice-only-rule.json"
+  },
+  "profiles": [
+    {
+      "id": "trial-ca",
+      "traits": {
+        "plan": "trial"
+      }
+    },
+    {
+      "id": "paid-ca",
+      "traits": {
+        "plan": "paid"
+      }
+    },
+    {
+      "id": "free-ca",
+      "traits": {
+        "plan": "free"
+      }
+    },
+    {
+      "id": "missing-plan-ca",
+      "traits": {}
+    }
+  ],
+  "allowed_changes": [
+    {
+      "environment": "lab-staging",
+      "flag": "invoice_preview",
+      "profile": "trial-ca",
+      "before": false,
+      "after": true
+    }
+  ],
+  "required_changes": [
+    {
+      "environment": "lab-staging",
+      "flag": "invoice_preview",
+      "profile": "trial-ca",
+      "before": false,
+      "after": true
+    }
+  ]
+}

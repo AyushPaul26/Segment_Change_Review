@@ -1,0 +1,14 @@
+{
+  "type": "ALL",
+  "conditions": [
+    {
+      "property": "plan",
+      "operator": "IN",
+      "value": [
+        "paid",
+        "trial"
+      ]
+    }
+  ],
+  "rules": []
+}

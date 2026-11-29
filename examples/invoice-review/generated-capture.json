@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "project_id": 42,
+  "segments": {
+    "201": {
+      "id": 201,
+      "name": "early_access",
+      "rules": {
+        "type": "ALL",
+        "conditions": [
+          {
+            "property": "plan",
+            "operator": "IN",
+            "value": [
+              "paid"
+            ]
+          }
+        ],
+        "rules": []
+      }
+    },
+    "202": {
+      "id": 202,
+      "name": "invoice_preview_trial",
+      "feature": 301,
+      "rules": {
+        "type": "ALL",
+        "conditions": [
+          {
+            "property": "plan",
+            "operator": "IN",
+            "value": [
+              "placeholder"
+            ]
+          }
+        ],
+        "rules": []
+      }
+    }
+  },
+  "environments": {
+    "101": {
+      "document": {
+        "id": 101,
+        "name": "lab-staging",
+        "api_key": "fixture-lab-staging",
+        "project": {
+          "id": 42,
+          "name": "Synthetic invoice review",
+          "hide_disabled_flags": false,
+          "segments": [
+            {
+              "id": 201,
+              "name": "early_access",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "property_": "plan",
+                      "operator": "IN",
+                      "value": "[\"paid\"]"
+                    }
+                  ],
+                  "rules": []
+                }
+              ],
+              "feature_states": [
+                {
+                  "enabled": true,
+                  "feature": {
+                    "id": 301,
+                    "name": "invoice_preview"
+                  },
+                  "feature_state_value": null,
+                  "featurestate_uuid": "00000000-0000-4000-8000-000000010103",
+                  "feature_segment": {
+                    "priority": 0
+                  },
+                  "multivariate_feature_state_values": []
+                }
+              ]
+            },
+            {
+              "id": 202,
+              "name": "invoice_preview_trial",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "property_": "plan",
+                      "operator": "IN",
+                      "value": "[\"placeholder\"]"
+                    }
+                  ],
+                  "rules": []
+                }
+              ],
+              "feature_states": [
+                {
+                  "enabled": true,
+                  "feature": {
+                    "id": 301,
+                    "name": "invoice_preview"
+                  },
+                  "feature_state_value": null,
+                  "featurestate_uuid": "00000000-0000-4000-8000-000000010104",
+                  "feature_segment": {
+                    "priority": 1
+                  },
+                  "multivariate_feature_state_values": []
+                }
+              ]
+            },
+            {
+              "id": 203,
+              "name": "us_trial_export_holdback",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "property_": "plan",
+                      "operator": "EQUAL",
+                      "value": "trial"
+                    },
+                    {
+                      "property_": "region",
+                      "operator": "EQUAL",
+                      "value": "US"
+                    }
+                  ],
+                  "rules": []
+                }
+              ],
+              "feature_states": []
+            }
+          ]
+        },
+        "feature_states": [
+          {
+            "enabled": false,
+            "feature": {
+              "id": 301,
+              "name": "invoice_preview"
+            },
+            "feature_state_value": null,
+            "featurestate_uuid": "00000000-0000-4000-8000-000000010101",
+            "feature_segment": null,
+            "multivariate_feature_state_values": []
+          },
+          {
+            "enabled": false,
+            "feature": {
+              "id": 302,
+              "name": "bulk_export_ui"
+            },
+            "feature_state_value": null,
+            "featurestate_uuid": "00000000-0000-4000-8000-000000010102",
+            "feature_segment": null,
+            "multivariate_feature_state_values": []
+          }
+        ],
+        "identity_overrides": []
+      },
+      "consumers": {
+        "201": [
+          "invoice_preview"
+        ],
+        "202": [
+          "invoice_preview"
+        ]
+      }
+    },
+    "102": {
+      "document": {
+        "id": 102,
+        "name": "lab-protected",
+        "api_key": "fixture-lab-protected",
+        "project": {
+          "id": 42,
+          "name": "Synthetic invoice review",
+          "hide_disabled_flags": false,
+          "segments": [
+            {
+              "id": 201,
+              "name": "early_access",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "property_": "plan",
+                      "operator": "IN",
+                      "value": "[\"paid\"]"
+                    }
+                  ],
+                  "rules": []
+                }
+              ],
+              "feature_states": [
+                {
+                  "enabled": true,
+                  "feature": {
+                    "id": 302,
+                    "name": "bulk_export_ui"
+                  },
+                  "feature_state_value": null,
+                  "featurestate_uuid": "00000000-0000-4000-8000-000000010203",
+                  "feature_segment": {
+                    "priority": 1
+                  },
+                  "multivariate_feature_state_values": []
+                }
+              ]
+            },
+            {
+              "id": 202,
+              "name": "invoice_preview_trial",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "property_": "plan",
+                      "operator": "IN",
+                      "value": "[\"placeholder\"]"
+                    }
+                  ],
+                  "rules": []
+                }
+              ],
+              "feature_states": []
+            },
+            {
+              "id": 203,
+              "name": "us_trial_export_holdback",
+              "rules": [
+                {
+                  "type": "ALL",
+                  "conditions": [
+                    {
+                      "property_": "plan",
+                      "operator": "EQUAL",
+                      "value": "trial"
+                    },
+                    {
+                      "property_": "region",
+                      "operator": "EQUAL",
+                      "value": "US"
+                    }
+                  ],
+                  "rules": []
+                }
+              ],
+              "feature_states": [
+                {
+                  "enabled": false,
+                  "feature": {
+                    "id": 302,
+                    "name": "bulk_export_ui"
+                  },
+                  "feature_state_value": null,
+                  "featurestate_uuid": "00000000-0000-4000-8000-000000010205",
+                  "feature_segment": {
+                    "priority": 0
+                  },
+                  "multivariate_feature_state_values": []
+                }
+              ]
+            }
+          ]
+        },
+        "feature_states": [
+          {
+            "enabled": false,
+            "feature": {
+              "id": 301,
+              "name": "invoice_preview"
+            },
+            "feature_state_value": null,
+            "featurestate_uuid": "00000000-0000-4000-8000-000000010201",
+            "feature_segment": null,
+            "multivariate_feature_state_values": []
+          },
+          {
+            "enabled": false,
+            "feature": {
+              "id": 302,
+              "name": "bulk_export_ui"
+            },
+            "feature_state_value": null,
+            "featurestate_uuid": "00000000-0000-4000-8000-000000010202",
+            "feature_segment": null,
+            "multivariate_feature_state_values": []
+          }
+        ],
+        "identity_overrides": []
+      },
+      "consumers": {
+        "201": [
+          "bulk_export_ui"
+        ],
+        "202": []
+      }
+    }
+  }
+}

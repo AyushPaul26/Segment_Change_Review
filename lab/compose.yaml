@@ -1,0 +1,51 @@
+name: segment-change-review-lab
+
+x-flagsmith-env: &flagsmith-env
+  DATABASE_URL: postgresql://postgres:local-lab-password@127.0.0.1:5432/flagsmith
+  ENVIRONMENT: production
+  DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+  FLAGSMITH_DOMAIN: "127.0.0.1:38080"
+  DJANGO_SECRET_KEY: "synthetic-flagsmith-lab-only"
+  WAREHOUSE_CREDENTIALS_SECRET: "synthetic-warehouse-lab-only"
+  TASK_RUN_METHOD: SYNCHRONOUSLY
+  USE_POSTGRES_FOR_ANALYTICS: "true"
+
+services:
+  postgres:
+    image: postgres:15.5-alpine
+    environment:
+      POSTGRES_PASSWORD: local-lab-password
+      POSTGRES_DB: flagsmith
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:38080:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -d flagsmith -U postgres"]
+      interval: 2s
+      timeout: 2s
+      retries: 20
+      start_period: 10s
+
+  migrate:
+    image: docker.flagsmith.com/flagsmith/flagsmith:2.295.2
+    command: ["migrate"]
+    network_mode: "service:postgres"
+    environment: *flagsmith-env
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  flagsmith:
+    image: docker.flagsmith.com/flagsmith/flagsmith:2.295.2
+    command: ["serve"]
+    network_mode: "service:postgres"
+    environment: *flagsmith-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
