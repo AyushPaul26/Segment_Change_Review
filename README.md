@@ -40,6 +40,8 @@ The [example intent](examples/invoice-review/generated-intent.json) declares fou
 
 At **2:18** in the **2:56 submission demo**, one Codex prompt runs the installed skill with `--live` against the disposable Flagsmith lab. The skill reads current settings through the official Flagsmith CLI, shows `BLOCK` and `PASS`, and saves the report opened on screen. Antigravity reproduces the verdicts in the same billing project using the same skill and the offline fixture.
 
+[Full walkthrough (7:26)](https://www.youtube.com/watch?v=YtlNzkeTy3A)
+
 The **live Codex demo** used **225,773 total tokens**, with 224,832 input tokens (including 203,648 cached input tokens) and 941 output tokens.
 
 **37 tests passed** with the pinned Flagsmith CLI v2.0.0 contract test enabled. The contract test checks that the reviewer reads through the CLI using GET requests. [Run the tests](#verify-and-reproduce)
