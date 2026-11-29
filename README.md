@@ -53,7 +53,7 @@ The **live Codex demo** used **225,773 total tokens**, with 224,832 input tokens
 | Generated-profile fixture | 210,245 | 156,131 | **25.7%** |
 | Older run with the original fixture | 208,193 | 142,900 | 31% |
 
-Each row is one pair of Codex sessions using the same prompt, model, and synthetic fixture within that pair. Input counts include cached tokens. Both sessions in the generated-profile benchmark reached the correct verdicts. The skill run took **38.6 seconds**, and the baseline took **79.9 seconds**. [Benchmark method and older run](benchmarks/README.md)
+Each row is one pair of Codex sessions using the same prompt, model, and synthetic fixture within that pair. Input counts include cached tokens. Both sessions in the generated-profile benchmark reached the correct verdicts. The skill run took **38.6 seconds**, and the baseline took **79.9 seconds**. [Generated-profile prompt, reproduction steps, and results](benchmarks/README.md#generated-profile-benchmark) · [Older benchmark](benchmarks/README.md#measured-run-for-the-original-fixture)
 
 ## Use the skill in your coding agent
 

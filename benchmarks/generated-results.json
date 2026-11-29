@@ -1,0 +1,47 @@
+{
+  "benchmark": "Generated-profile offline paired comparison",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "low",
+  "prompt_sha256": "232ae0f949ab1a99e9834fe2435868a9e350420bdd13837361b0c1137ead69dd",
+  "run_order": [
+    "with-skill",
+    "baseline"
+  ],
+  "runs": {
+    "with-skill": {
+      "input_tokens": 156131,
+      "cached_input_tokens": 135552,
+      "uncached_input_tokens": 20579,
+      "output_tokens": 593,
+      "completed_shell_calls": 4,
+      "elapsed_seconds": 38.6,
+      "codex_exit_code": 0,
+      "profiles_checked": 8,
+      "verdicts": {
+        "primary": "BLOCK",
+        "alternative": "PASS"
+      },
+      "canadian_witness_confirmed": true,
+      "both_reports_saved": true,
+      "used_installed_reviewer": true
+    },
+    "baseline": {
+      "input_tokens": 210245,
+      "cached_input_tokens": 183680,
+      "uncached_input_tokens": 26565,
+      "output_tokens": 2417,
+      "completed_shell_calls": 6,
+      "elapsed_seconds": 79.9,
+      "codex_exit_code": 0,
+      "profiles_checked": 8,
+      "verdicts": {
+        "primary": "BLOCK",
+        "alternative": "PASS"
+      },
+      "canadian_witness_confirmed": true,
+      "both_reports_saved": true,
+      "used_installed_reviewer": false
+    }
+  },
+  "input_token_reduction_percent": 25.7
+}
