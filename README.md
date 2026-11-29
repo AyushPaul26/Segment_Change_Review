@@ -38,6 +38,8 @@ The [example intent](examples/invoice-review/generated-intent.json) declares fou
 
 ## Submission demo and tests
 
+[Submission demo (2:56)](https://www.youtube.com/watch?v=ONXm52YAIis) · [Jump to the live Codex run (2:18)](https://www.youtube.com/watch?v=ONXm52YAIis&t=138s)
+
 At **2:18** in the **2:56 submission demo**, one Codex prompt runs the installed skill with `--live` against the disposable Flagsmith lab. The skill reads current settings through the official Flagsmith CLI, shows `BLOCK` and `PASS`, and saves the report opened on screen. Antigravity reproduces the verdicts in the same billing project using the same skill and the offline fixture.
 
 [Full walkthrough (7:26)](https://www.youtube.com/watch?v=YtlNzkeTy3A)
